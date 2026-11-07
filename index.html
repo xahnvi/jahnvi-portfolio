@@ -597,10 +597,65 @@
     line-height: 1.65;
   }
 
+  /* Work: two rows, long-form (16:9) then short-form (9:16) */
+  .work-group + .work-group { margin-top: 5rem; }
+
+  .work-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .work-group-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    align-self: center;
+  }
+  .work-group-head .ratio {
+    font-family: var(--display);
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.85rem;
+    color: var(--ink-whisper);
+    order: 2;
+  }
+
   .work-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 1.5rem;
+    gap: 2rem 1.5rem;
+  }
+  .work-grid.long  { grid-template-columns: repeat(2, 1fr); }
+  .work-grid.short { grid-template-columns: repeat(3, 1fr); }
+
+  .project { margin: 0; min-width: 0; }
+
+  .project-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 70% 30%, var(--peach) 0%, transparent 60%),
+      linear-gradient(135deg, var(--peach-light) 0%, var(--sky-light) 100%);
+    box-shadow: 0 1px 2px rgba(45, 41, 38, 0.06), 0 12px 32px -16px rgba(45, 41, 38, 0.25);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .short .project-frame {
+    aspect-ratio: 9 / 16;
+    background:
+      radial-gradient(circle at 30% 70%, var(--sky) 0%, transparent 60%),
+      linear-gradient(160deg, var(--sky-light) 0%, var(--peach-light) 100%);
+  }
+  .project:hover .project-frame {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 2px rgba(45, 41, 38, 0.06), 0 20px 40px -18px rgba(45, 41, 38, 0.32);
   }
 
   .project-video {
@@ -609,180 +664,37 @@
     width: 100%;
     height: 100%;
     border: 0;
-    z-index: 2;
   }
 
-  .project-video + .project-meta {
-    pointer-events: none;
+  .project-caption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.3rem;
+    align-items: baseline;
+    padding: 1.1rem 0.25rem 0;
   }
-
-  .project {
-    position: relative;
-    border-radius: 4px;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    display: block;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .project-thumb {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .project-thumb[src=""] { display: none; }
-
-  .project:hover .project-thumb { transform: scale(1.05); }
-
-  .project:hover { transform: translateY(-6px); }
-
-  .project-1 { grid-column: span 8; }
-  .project-2 { grid-column: span 4; aspect-ratio: 9 / 16; }
-  .project-3 { grid-column: span 12; }
-  .project-4 { grid-column: span 8; }
-  .project-5 { grid-column: span 4; aspect-ratio: 9 / 16; }
-
-  .project-bg {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .project:hover .project-bg { transform: scale(1.05); }
-
-  .project-1 .project-bg {
-    background:
-      radial-gradient(circle at 70% 30%, var(--peach) 0%, transparent 60%),
-      linear-gradient(135deg, var(--peach-light) 0%, var(--sky-light) 100%);
-  }
-  .project-2 .project-bg {
-    background:
-      radial-gradient(circle at 30% 70%, var(--sky) 0%, transparent 60%),
-      linear-gradient(160deg, var(--sky-light) 0%, var(--peach-light) 100%);
-  }
-  .project-3 .project-bg {
-    background:
-      radial-gradient(circle at 50% 30%, var(--peach) 0%, transparent 65%),
-      linear-gradient(180deg, var(--peach-light) 0%, var(--cream) 100%);
-  }
-  .project-4 .project-bg {
-    background:
-      radial-gradient(circle at 60% 40%, var(--sky) 0%, transparent 60%),
-      linear-gradient(135deg, var(--sky-light) 0%, var(--peach-light) 100%);
-  }
-  .project-5 .project-bg {
-    background:
-      radial-gradient(circle at 40% 60%, var(--peach) 0%, transparent 60%),
-      linear-gradient(160deg, var(--peach-light) 0%, var(--sky-light) 100%);
-  }
-
-  .project-play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
-    width: 72px;
-    height: 72px;
-    background: rgba(251, 245, 239, 0.92);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    backdrop-filter: blur(8px);
-    z-index: 3;
-  }
-
-  .project:hover .project-play {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  .project-play svg {
-    width: 22px;
-    height: 22px;
-    fill: var(--ink);
-    margin-left: 3px;
-  }
-
-  .project-meta {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    background: linear-gradient(to top, rgba(45, 41, 38, 0.55) 0%, transparent 100%);
-    color: var(--cream);
-    z-index: 3;
-  }
-
-  .project-meta h3 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: 1.35rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .project-meta h3 em { font-style: italic; }
-
-  .project-meta .tag {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.9;
-  }
-
   .project-number {
-    position: absolute;
-    top: 1.25rem;
-    left: 1.25rem;
+    grid-row: span 2;
     font-family: var(--display);
     font-style: italic;
-    font-size: 0.8rem;
-    color: var(--ink);
-    background: rgba(251, 245, 239, 0.85);
-    backdrop-filter: blur(6px);
-    padding: 0.3rem 0.6rem;
-    border-radius: 999px;
-    z-index: 3;
+    font-size: 0.85rem;
+    color: var(--peach-deep);
   }
-
-  .project-duration {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
+  .project-caption h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .project-caption h3 em { font-style: italic; color: var(--ink-soft); }
+  .project-caption .tag {
     font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink);
-    background: rgba(251, 245, 239, 0.85);
-    backdrop-filter: blur(6px);
-    padding: 0.4rem 0.7rem;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    z-index: 3;
-  }
-
-  .project-duration::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border: 1.5px solid var(--ink);
-    border-radius: 50%;
+    color: var(--ink-whisper);
   }
 
   /* ===== TOOLS ===== */
@@ -1055,17 +967,9 @@
       max-width: 400px;
     }
 
-    .work-grid { gap: 1rem; }
-    .project-1, .project-2, .project-3, .project-4, .project-5 {
-      grid-column: span 12;
-      aspect-ratio: 16 / 10;
-    }
-    .project-2, .project-5 {
-      aspect-ratio: 9 / 16;
-      width: 100%;
-      max-width: 320px;
-      justify-self: center;
-    }
+    .work-group + .work-group { margin-top: 4rem; }
+    .work-grid.long { grid-template-columns: 1fr; }
+    .work-grid.short { gap: 1.5rem 1rem; }
 
     .tools-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1090,6 +994,23 @@
     .hero-meta { flex-direction: column; align-items: flex-start; }
     .hero-location { text-align: left; }
     .tools-grid { grid-template-columns: 1fr; }
+
+    /* Shorts become a swipeable row that peeks the next card */
+    .work-grid.short {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 -1.5rem;
+      padding: 0 1.5rem 0.5rem;
+      scroll-padding: 0 1.5rem;
+      scrollbar-width: none;
+    }
+    .work-grid.short::-webkit-scrollbar { display: none; }
+    .work-grid.short .project {
+      flex: 0 0 68%;
+      scroll-snap-align: start;
+    }
   }
 </style>
 </head>
@@ -1257,99 +1178,113 @@
       <p>A small selection from the last year. Everything here was shaped in the edit, colour, sound, and rhythm all considered.</p>
     </div>
 
-    <div class="work-grid">
-      <!-- ========================================================== -->
-      <!-- HOW TO SWAP: Change href="#" to your video URL              -->
-      <!-- Then change <img src="..."> to your thumbnail file path     -->
-      <!-- The gradient stays as a fallback if image fails to load     -->
-      <!-- ========================================================== -->
+    <!-- To add a video: copy a <figure class="project"> block into the     -->
+    <!-- matching group (long = 16:9 YouTube video, short = 9:16 Short)     -->
+    <!-- and change the embed ID in src plus the caption text.              -->
 
-      <div class="project project-1">
-        <div class="project-bg"></div>
-        <iframe
-          class="project-video"
-          src="https://www.youtube.com/embed/d2ZnOuP18jE?si=sXT6Zr0imCLJ4FTj"
-          title="Jahnvi Mittal featured video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <span class="project-number">01</span>
-        <div class="project-meta">
-          <h3>Featured <em>/ YouTube edit</em></h3>
-          <span class="tag">Selected Work</span>
-        </div>
+    <div class="work-group">
+      <div class="work-group-head"><span>Long-form</span><span class="ratio">16:9</span></div>
+      <div class="work-grid long">
+        <figure class="project">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/d2ZnOuP18jE"
+              title="Power of Media, Quest no.5"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">01</span>
+            <h3>Power of Media <em>/ Quest no.5</em></h3>
+            <span class="tag">YouTube Edit</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/nDLgsmr2S8o"
+              title="Japan Cohort Edited"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">02</span>
+            <h3>Japan Cohort <em>/ Short Edit</em></h3>
+            <span class="tag">YouTube Edit</span>
+          </figcaption>
+        </figure>
       </div>
+    </div>
 
-      <div class="project project-2">
-        <div class="project-bg"></div>
-        <iframe
-          class="project-video"
-          src="https://www.youtube.com/embed/YT0MeZf8AYQ"
-          title="Jahnvi Mittal short form video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <span class="project-number">02</span>
-        <div class="project-meta">
-          <h3>Short Form <em>/ YouTube Short</em></h3>
-          <span class="tag">Short Form</span>
-        </div>
+    <div class="work-group">
+      <div class="work-group-head"><span>Short-form</span><span class="ratio">9:16</span></div>
+      <div class="work-grid short">
+        <figure class="project">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/YT0MeZf8AYQ"
+              title="Interior designer showcase reel"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">03</span>
+            <h3>Interior Showcase <em>/ Reel</em></h3>
+            <span class="tag">Shot &amp; Edited</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/kNWmo9vexQI"
+              title="Podcast edit"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">04</span>
+            <h3>Podcast <em>/ Captioned Edit</em></h3>
+            <span class="tag">Podcast Clip</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/D1-pscRLSos"
+              title="Amul butter reel"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">05</span>
+            <h3>Amul Butter <em>/ Reel</em></h3>
+            <span class="tag">Brand Reel</span>
+          </figcaption>
+        </figure>
       </div>
-
-      <div class="project project-3">
-        <div class="project-bg"></div>
-        <iframe
-          class="project-video"
-          src="https://www.youtube.com/embed/kNWmo9vexQI"
-          title="Jahnvi Mittal Instagram Reel"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <span class="project-number">03</span>
-        <div class="project-meta">
-          <h3>Bloom <em>/ Reel</em></h3>
-          <span class="tag">Instagram Reel</span>
-        </div>
-      </div>
-
-      <div class="project project-4">
-        <div class="project-bg"></div>
-        <iframe
-          class="project-video"
-          src="https://www.youtube.com/embed/nDLgsmr2S8o"
-          title="Japan Cohort Edited"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <span class="project-number">04</span>
-        <div class="project-meta">
-          <h3>Japan Cohort <em>/ YouTube edit</em></h3>
-          <span class="tag">Short Edit</span>
-        </div>
-      </div>
-
-      <div class="project project-5">
-        <div class="project-bg"></div>
-        <iframe
-          class="project-video"
-          src="https://www.youtube.com/embed/D1-pscRLSos"
-          title="Amul Butter Reel"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-        <span class="project-number">05</span>
-        <div class="project-meta">
-          <h3>Amul Butter <em>/ Reel</em></h3>
-          <span class="tag">YouTube Short</span>
-        </div>
-      </div>
-
-
     </div>
 
   </div>
