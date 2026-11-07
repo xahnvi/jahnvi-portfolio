@@ -631,8 +631,12 @@
     display: grid;
     gap: 2rem 1.5rem;
   }
-  .work-grid.long  { grid-template-columns: repeat(2, 1fr); }
-  .work-grid.short { grid-template-columns: repeat(3, 1fr); }
+  .work-grid.featured { grid-template-columns: 3.1605fr 1fr; gap: 2rem 1.75rem; }
+  .work-grid.more     { grid-template-columns: 3.1605fr 1fr 1fr; }
+
+  .work-group.is-featured .project-caption h3 { font-size: 1.6rem; }
+  .work-group.is-featured .work-group-head { color: var(--ink); }
+  .work-group.is-featured .work-group-head .ratio { color: var(--peach-deep); }
 
   .project { margin: 0; min-width: 0; }
 
@@ -647,7 +651,7 @@
     box-shadow: 0 1px 2px rgba(45, 41, 38, 0.06), 0 12px 32px -16px rgba(45, 41, 38, 0.25);
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .short .project-frame {
+  .project.tall .project-frame {
     aspect-ratio: 9 / 16;
     background:
       radial-gradient(circle at 30% 70%, var(--sky) 0%, transparent 60%),
@@ -968,8 +972,11 @@
     }
 
     .work-group + .work-group { margin-top: 4rem; }
-    .work-grid.long { grid-template-columns: 1fr; }
-    .work-grid.short { gap: 1.5rem 1rem; }
+    .work-grid.featured { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid.featured .project.tall { width: 100%; max-width: 300px; justify-self: center; }
+    .work-grid.more { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .work-grid.more .project.wide { grid-column: 1 / -1; }
+    .work-grid.more .project.tall { width: 100%; max-width: 240px; justify-self: center; }
 
     .tools-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -995,22 +1002,7 @@
     .hero-location { text-align: left; }
     .tools-grid { grid-template-columns: 1fr; }
 
-    /* Shorts become a swipeable row that peeks the next card */
-    .work-grid.short {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin: 0 -1.5rem;
-      padding: 0 1.5rem 0.5rem;
-      scroll-padding: 0 1.5rem;
-      scrollbar-width: none;
-    }
-    .work-grid.short::-webkit-scrollbar { display: none; }
-    .work-grid.short .project {
-      flex: 0 0 68%;
-      scroll-snap-align: start;
-    }
+    .work-group.is-featured .project-caption h3 { font-size: 1.35rem; }
   }
 </style>
 </head>
@@ -1179,32 +1171,13 @@
     </div>
 
     <!-- To add a video: copy a <figure class="project"> block into the     -->
-    <!-- matching group (long = 16:9 YouTube video, short = 9:16 Short)     -->
+    <!-- right group; class "wide" = 16:9 video, "tall" = 9:16 Short   -->
     <!-- and change the embed ID in src plus the caption text.              -->
 
-    <div class="work-group">
-      <div class="work-group-head"><span>Long-form</span><span class="ratio">16:9</span></div>
-      <div class="work-grid long">
-        <figure class="project">
-          <div class="project-frame">
-            <iframe
-              class="project-video"
-              src="https://www.youtube.com/embed/d2ZnOuP18jE"
-              title="Power of Media, Quest no.5"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <figcaption class="project-caption">
-            <span class="project-number">01</span>
-            <h3>Power of Media <em>/ Quest no.5</em></h3>
-            <span class="tag">YouTube Edit</span>
-          </figcaption>
-        </figure>
-
-        <figure class="project">
+    <div class="work-group is-featured">
+      <div class="work-group-head"><span>Featured</span><span class="ratio">best of the edit</span></div>
+      <div class="work-grid featured">
+        <figure class="project wide">
           <div class="project-frame">
             <iframe
               class="project-video"
@@ -1217,56 +1190,13 @@
             </iframe>
           </div>
           <figcaption class="project-caption">
-            <span class="project-number">02</span>
+            <span class="project-number">01</span>
             <h3>Japan Cohort <em>/ Short Edit</em></h3>
             <span class="tag">YouTube Edit</span>
           </figcaption>
         </figure>
-      </div>
-    </div>
 
-    <div class="work-group">
-      <div class="work-group-head"><span>Short-form</span><span class="ratio">9:16</span></div>
-      <div class="work-grid short">
-        <figure class="project">
-          <div class="project-frame">
-            <iframe
-              class="project-video"
-              src="https://www.youtube.com/embed/YT0MeZf8AYQ"
-              title="Interior designer showcase reel"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <figcaption class="project-caption">
-            <span class="project-number">03</span>
-            <h3>Interior Showcase <em>/ Reel</em></h3>
-            <span class="tag">Shot &amp; Edited</span>
-          </figcaption>
-        </figure>
-
-        <figure class="project">
-          <div class="project-frame">
-            <iframe
-              class="project-video"
-              src="https://www.youtube.com/embed/kNWmo9vexQI"
-              title="Podcast edit"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <figcaption class="project-caption">
-            <span class="project-number">04</span>
-            <h3>Podcast <em>/ Captioned Edit</em></h3>
-            <span class="tag">Podcast Clip</span>
-          </figcaption>
-        </figure>
-
-        <figure class="project">
+        <figure class="project tall">
           <div class="project-frame">
             <iframe
               class="project-video"
@@ -1279,9 +1209,71 @@
             </iframe>
           </div>
           <figcaption class="project-caption">
-            <span class="project-number">05</span>
+            <span class="project-number">02</span>
             <h3>Amul Butter <em>/ Reel</em></h3>
             <span class="tag">Brand Reel</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="work-group">
+      <div class="work-group-head"><span>More work</span><span class="ratio">long &amp; short form</span></div>
+      <div class="work-grid more">
+        <figure class="project wide">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/d2ZnOuP18jE"
+              title="Power of Media, Quest no.5"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">03</span>
+            <h3>Power of Media <em>/ Quest no.5</em></h3>
+            <span class="tag">YouTube Edit</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project tall">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/YT0MeZf8AYQ"
+              title="Interior designer showcase reel"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">04</span>
+            <h3>Interior Showcase <em>/ Reel</em></h3>
+            <span class="tag">Shot &amp; Edited</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project tall">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/kNWmo9vexQI"
+              title="Podcast edit"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">05</span>
+            <h3>Podcast <em>/ Captioned Edit</em></h3>
+            <span class="tag">Podcast Clip</span>
           </figcaption>
         </figure>
       </div>
