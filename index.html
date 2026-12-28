@@ -632,7 +632,7 @@
     gap: 2rem 1.5rem;
   }
   .work-grid.featured { grid-template-columns: 3.1605fr 1fr; gap: 2rem 1.75rem; }
-  .work-grid.more     { grid-template-columns: 3.1605fr 1fr 1fr; }
+  .work-grid.more     { grid-template-columns: 3.1605fr 1fr 1fr 1fr; }
   .work-grid .project.span-all { grid-column: 1 / -1; }
 
   .work-group.is-featured .project-caption h3 { font-size: 1.6rem; }
@@ -978,6 +978,7 @@
     .work-grid.more { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .work-grid.more .project.wide { grid-column: 1 / -1; }
     .work-grid.more .project.tall { width: 100%; max-width: 240px; justify-self: center; }
+    .work-grid.more .project.tall:last-child:nth-child(even) { grid-column: 1 / -1; }
 
     .tools-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1294,6 +1295,25 @@
             <span class="project-number">06</span>
             <h3>Podcast <em>/ Captioned Edit</em></h3>
             <span class="tag">Podcast Clip</span>
+          </figcaption>
+        </figure>
+
+        <figure class="project tall">
+          <div class="project-frame">
+            <iframe
+              class="project-video"
+              src="https://www.youtube.com/embed/56CqqM24iwA"
+              title="Financial Freedom, test project"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="project-caption">
+            <span class="project-number">07</span>
+            <h3>Financial Freedom <em>/ Test Project</em></h3>
+            <span class="tag">Motion Graphics</span>
           </figcaption>
         </figure>
       </div>
