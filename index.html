@@ -973,7 +973,8 @@
     }
 
     .work-group + .work-group { margin-top: 4rem; }
-    .work-grid.featured { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid.featured { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
+    .work-grid.featured .project.wide { grid-column: 1 / -1; }
     .work-grid.featured .project.tall { width: 100%; max-width: 300px; justify-self: center; }
     .work-grid.more { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .work-grid.more .project.wide { grid-column: 1 / -1; }
